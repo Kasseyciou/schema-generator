@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Schema Script 產生器</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="panel input-panel">
+          <div>
+            <p class="eyebrow">Schema Script Generator</p>
+            <h1 class="app-title">網址轉結構化資料 <span class="version">v1.0</span></h1>
+          </div>
+          <form id="schema-form">
+            <label for="url-input">網頁網址</label>
+            <div class="url-row">
+              <input id="url-input" name="url" type="url" required value="https://www.taiwanmobile.com/mobile/prepaid/prepaidRoam/us.html">
+              <button id="generate-button" type="submit">
+                <span class="button-spinner" aria-hidden="true"></span>
+                <span class="button-text">產生</span>
+              </button>
+            </div>
+          </form>
+          <div class="status" id="status">等待輸入網址</div>
+          <div class="summary" id="summary"></div>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="output-head">
+            <div>
+              <p class="eyebrow">JSON-LD</p>
+              <h2>固定欄位輸出</h2>
+            </div>
+            <button id="copy-button" type="button" disabled>複製</button>
+          </div>
+          <textarea id="output" spellcheck="false" aria-label="Schema script output"></textarea>
+          <div class="output-overlay" id="output-overlay" aria-hidden="true">
+            <div class="loader-card">
+              <div class="loader-ring" aria-hidden="true"></div>
+              <div class="loader-text">正在讀取網頁內容</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">Powered by Kassey (<span id="current-year"></span>)</footer>
+    </main>
+    <div class="toast" id="copy-toast" role="status" aria-live="polite">
+      前往
+      <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">https://search.google.com/test/rich-results</a>
+      進行複測
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
